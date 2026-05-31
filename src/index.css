@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-pearl: #fcfbfa;
+  --color-dark-blue: #153a43;
+  --color-vermillion-light: #ff7c4d;
+  --color-vermillion: #ff4401;
+  --color-light-blue: #7ed4ea;
+  --color-purple: #e3d6e5;
+  --color-blue: #389bb4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-pearl);
+    color: var(--color-dark-blue);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* Gradients */
+.background-color-gradient1 {
+  background-image: linear-gradient(135deg, #e3d6e5, #b8e1e7);
+}
+
+.background-color-gradient2 {
+  background-image: linear-gradient(180deg, #e3d6e5, #9cd9e7 55%, #7ed4ea);
+}
+
+.peach-gradient {
+  background-image: linear-gradient(135deg, #ffe5d9, #ffcad4);
+}
+
+/* Image overlays */
+.grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://cdn.prod.website-files.com/68011fed23249a9699d7b42b/68031e96b686877ca25bee9d_grain3.avif");
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://cdn.prod.website-files.com/6807e0c24176475123a57376_noise-light.png");
+  background-size: 220px 220px;
+  background-position: center;
+  mix-blend-mode: difference;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.noise.is-hero {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  mix-blend-mode: difference;
+  opacity: 0.5;
+}
+
+.dark_gradient {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(180deg, rgba(21, 58, 67, 0.3) 0%, rgba(21, 58, 67, 0.8) 100%);
+  pointer-events: none;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  padding: 0.75rem 2rem;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn[data-wf--button--variant="full-red"] {
+  background-color: var(--color-vermillion);
+  color: var(--color-pearl);
+}
+
+.btn[data-wf--button--variant="full-red"]:hover {
+  background-color: var(--color-vermillion-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -10px rgba(255, 68, 1, 0.5);
+}
+
+.btn[data-wf--button--variant="full-blue"] {
+  background-color: var(--color-dark-blue);
+  color: var(--color-pearl);
+}
+
+.btn[data-wf--button--variant="full-blue"]:hover {
+  background-color: var(--color-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -10px rgba(21, 58, 67, 0.4);
+}
+
+/* Compact taglines */
+.text-style-tagline {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-dark-blue);
+  opacity: 0.7;
+}
+
+/* Divider line */
+.divider-horizontal {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(21, 58, 67, 0.1);
+}
+
+.divider-horizontal.is-light {
+  background-color: rgba(252, 251, 250, 0.15);
+}
+
+/* Hand icons inside vision/marquee/cta */
+.hand-icon {
+  width: auto;
+  height: 48px;
+  color: var(--color-vermillion-light);
+}
+
+.hand-icon-path {
+  fill: currentColor;
+}
+
+/* Scroll helpers */
+.z-index-2 {
+  position: relative;
+  z-index: 2;
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+/* Endless Infinite Marquee */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-container {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  user-select: none;
+}
+
+.marquee-container:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Premium Accordion Card Transition */
+.accordion-card {
+  transition: flex-grow 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: flex-grow;
+}
